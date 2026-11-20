@@ -1,0 +1,715 @@
+/* ================================================================
+   theme-luonnotar.css —— 「月灵 · 努昂诺塔」主题
+   左侧月灵三维场景，右侧冰蓝翻牌时钟，深空星野背景
+   ================================================================ */
+
+body.theme-luonnotar {
+    background: #04060f;
+    justify-content: flex-end;
+}
+
+/* ---- 加载闪屏 ---- */
+body.theme-luonnotar .loading-shimmer {
+    background: #04060f;
+    color: rgba(196, 216, 255, 0.32);
+    text-shadow: 0 0 26px rgba(150, 185, 245, 0.55);
+}
+
+/* ================================================================
+   月灵三维舞台
+   ================================================================ */
+.luonnotar-stage {
+    display: none;
+}
+
+body.theme-luonnotar .luonnotar-stage {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 56vw;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+    isolation: isolate;
+    animation: luonnotarStageIn 1s ease both;
+}
+
+/* 月灵身后的冷光晕 */
+body.theme-luonnotar .luonnotar-stage::before {
+    content: '';
+    position: absolute;
+    left: 4%;
+    top: 14%;
+    width: 92%;
+    height: 70%;
+    z-index: 0;
+    background: radial-gradient(ellipse at 50% 48%,
+        rgba(128, 164, 255, 0.17) 0%,
+        rgba(92, 124, 216, 0.08) 34%,
+        rgba(70, 95, 180, 0.025) 58%,
+        transparent 72%);
+    filter: blur(12px);
+    animation: luonnotarAura 9s ease-in-out infinite;
+}
+
+/* 脚下月雾，让悬浮的月灵有落点 */
+body.theme-luonnotar .luonnotar-stage::after {
+    content: '';
+    position: absolute;
+    left: -14%;
+    right: -14%;
+    bottom: -10%;
+    height: 38%;
+    z-index: 1;
+    background: radial-gradient(ellipse at 46% 100%,
+        rgba(150, 182, 255, 0.19) 0%,
+        rgba(96, 126, 205, 0.07) 42%,
+        transparent 72%);
+    filter: blur(10px);
+    animation: luonnotarMist 11s ease-in-out infinite;
+}
+
+body.theme-luonnotar .luonnotar-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+body.theme-luonnotar .luonnotar-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 模型加载前的透明立绘预览 */
+body.theme-luonnotar .luonnotar-poster {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    z-index: 3;
+    width: min(64%, 440px);
+    height: auto;
+    opacity: 0.92;
+    transform: translate(-50%, -50%);
+    filter:
+        drop-shadow(0 0 30px rgba(170, 198, 255, 0.24))
+        drop-shadow(0 24px 60px rgba(10, 20, 50, 0.65));
+    animation: luonnotarPosterFloat 6.5s ease-in-out infinite;
+    transition: opacity 0.9s ease, filter 0.9s ease;
+}
+
+body.theme-luonnotar .luonnotar-stage.is-ready .luonnotar-poster {
+    opacity: 0;
+}
+
+body.theme-luonnotar .luonnotar-poster-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 16%;
+    z-index: 4;
+    transform: translateX(-50%);
+    color: rgba(196, 216, 255, 0.55);
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    white-space: nowrap;
+    text-shadow: 0 0 18px rgba(150, 185, 245, 0.5);
+    animation: luonnotarHintPulse 2.4s ease-in-out infinite;
+    transition: opacity 0.7s ease;
+}
+
+body.theme-luonnotar .luonnotar-stage.is-ready .luonnotar-poster-hint,
+body.theme-luonnotar .luonnotar-stage.is-failed .luonnotar-poster-hint {
+    animation: none;
+}
+
+body.theme-luonnotar .luonnotar-stage.is-ready .luonnotar-poster-hint {
+    opacity: 0;
+}
+
+body.theme-luonnotar .luonnotar-stage.is-failed .luonnotar-poster-hint {
+    color: rgba(240, 223, 174, 0.72);
+}
+
+/* 左下角的身份题签已移除，让星野与月灵独自构图 */
+
+/* ================================================================
+   翻牌时钟
+   ================================================================ */
+body.theme-luonnotar .clock-wrapper {
+    position: relative;
+    z-index: 3;
+    margin-left: auto;
+    margin-right: 6.5vw;
+    gap: 24px;
+    animation: luonnotarStageIn 0.9s 0.08s ease both;
+}
+
+body.theme-luonnotar .clock-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -16% -10%;
+    z-index: -1;
+    background: radial-gradient(ellipse at 52% 50%,
+        rgba(82, 118, 220, 0.2) 0%,
+        rgba(62, 92, 180, 0.08) 38%,
+        transparent 68%);
+    filter: blur(26px);
+    pointer-events: none;
+}
+
+/* ---- 日期 ---- */
+body.theme-luonnotar .date-display {
+    color: rgba(228, 237, 255, 0.92);
+    letter-spacing: 4px;
+    font-weight: 400;
+    background: rgba(9, 14, 30, 0.62);
+    border: 1px solid rgba(168, 196, 250, 0.22);
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+    text-shadow: 0 0 12px rgba(160, 190, 250, 0.42);
+    box-shadow:
+        0 0 24px rgba(90, 130, 220, 0.1),
+        inset 0 0 22px rgba(120, 160, 255, 0.05);
+}
+
+body.theme-luonnotar .date-display::before {
+    content: '☾ ';
+    color: #f0dfae;
+    font-size: 1.02em;
+    text-shadow:
+        0 0 10px rgba(240, 223, 174, 0.7),
+        0 0 26px rgba(240, 223, 174, 0.32);
+}
+
+/* ---- 时钟主体 ---- */
+body.theme-luonnotar .clock {
+    position: relative;
+    background: linear-gradient(152deg,
+        rgba(16, 25, 51, 0.76) 0%,
+        rgba(8, 13, 29, 0.82) 48%,
+        rgba(4, 7, 16, 0.88) 100%);
+    border: 1px solid rgba(162, 192, 250, 0.18);
+    border-radius: 24px;
+    backdrop-filter: blur(16px);
+    box-shadow:
+        0 28px 90px rgba(0, 0, 0, 0.78),
+        0 0 70px rgba(80, 120, 220, 0.1),
+        inset 0 1px 0 rgba(226, 238, 255, 0.08),
+        inset 0 0 70px rgba(90, 130, 220, 0.05);
+}
+
+body.theme-luonnotar .clock::before {
+    content: '';
+    position: absolute;
+    left: 13%;
+    right: 13%;
+    top: -1px;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(240, 223, 174, 0.55),
+        transparent);
+    box-shadow: 0 0 18px rgba(240, 223, 174, 0.18);
+    pointer-events: none;
+}
+
+body.theme-luonnotar .clock::after {
+    content: '';
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(160, 196, 255, 0.32),
+        transparent);
+    pointer-events: none;
+}
+
+/* ---- 翻牌卡片 ---- */
+body.theme-luonnotar .flip-card {
+    border-radius: 13px;
+    box-shadow:
+        0 0 16px rgba(100, 140, 230, 0.08),
+        0 8px 32px rgba(0, 0, 0, 0.72);
+}
+
+body.theme-luonnotar .flip-face {
+    border-radius: 13px;
+    background: linear-gradient(158deg, #111b36 0%, #0a1123 55%, #050912 100%);
+    border: 1px solid rgba(158, 190, 250, 0.21);
+    box-shadow:
+        inset 0 1px 0 rgba(224, 236, 255, 0.07),
+        inset 0 0 30px rgba(90, 130, 220, 0.06),
+        inset 0 -18px 34px rgba(0, 0, 0, 0.38);
+}
+
+body.theme-luonnotar .flip-back {
+    background: linear-gradient(158deg, #0d162d, #060b17);
+    border-color: rgba(180, 205, 250, 0.28);
+}
+
+/* ---- 数字：月光冰蓝 ---- */
+body.theme-luonnotar .digit {
+    color: #edf3ff;
+    animation: digitBreathLuonnotar 7.5s ease-in-out infinite;
+}
+
+@keyframes digitBreathLuonnotar {
+    0%, 100% {
+        text-shadow:
+            0 0 12px rgba(150, 185, 255, 0.55),
+            0 0 34px rgba(100, 145, 235, 0.27),
+            0 0 70px rgba(80, 120, 210, 0.13);
+    }
+    50% {
+        text-shadow:
+            0 0 18px rgba(180, 208, 255, 0.74),
+            0 0 48px rgba(120, 160, 245, 0.4),
+            0 0 92px rgba(90, 135, 225, 0.2);
+    }
+}
+
+body.theme-luonnotar .flip-card.flipping .digit {
+    filter: brightness(1.26);
+}
+
+/* ---- 卡片中线：一线月金 ---- */
+body.theme-luonnotar .flip-unit::after {
+    height: 1.5px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(168, 198, 255, 0.35),
+        rgba(240, 226, 184, 0.82),
+        rgba(168, 198, 255, 0.35),
+        transparent);
+    box-shadow:
+        0 0 12px rgba(180, 205, 255, 0.3),
+        0 0 26px rgba(240, 223, 174, 0.12);
+    opacity: 0.72;
+}
+
+body.theme-luonnotar .flip-unit::before {
+    background: radial-gradient(ellipse at center, rgba(140, 175, 240, 0.12) 0%, transparent 70%);
+}
+
+/* ---- 冒号：暖金月色 ---- */
+body.theme-luonnotar .colon {
+    color: rgba(240, 223, 174, 0.68);
+    animation: colonPulseLuonnotar 1.9s ease-in-out infinite alternate;
+}
+
+@keyframes colonPulseLuonnotar {
+    0% {
+        opacity: 0.34;
+        text-shadow: 0 0 8px rgba(240, 223, 174, 0.22);
+    }
+    100% {
+        opacity: 0.92;
+        text-shadow:
+            0 0 14px rgba(246, 232, 190, 0.72),
+            0 0 38px rgba(240, 223, 174, 0.34);
+    }
+}
+
+/* ---- 悬浮按钮 ---- */
+body.theme-luonnotar .fullscreen-btn,
+body.theme-luonnotar .settings-btn {
+    background: rgba(9, 14, 30, 0.78);
+    border: 1px solid rgba(160, 192, 250, 0.24);
+    color: rgba(196, 216, 255, 0.8);
+    box-shadow:
+        0 0 16px rgba(90, 130, 220, 0.1),
+        0 4px 26px rgba(0, 0, 0, 0.72);
+}
+
+body.theme-luonnotar .fullscreen-btn:hover,
+body.theme-luonnotar .settings-btn:hover {
+    background: rgba(20, 31, 60, 0.92);
+    border-color: rgba(190, 212, 255, 0.55);
+    color: #fff;
+    box-shadow:
+        0 0 22px rgba(150, 185, 245, 0.32),
+        0 0 50px rgba(110, 150, 230, 0.18);
+}
+
+/* ---- 设置面板 ---- */
+body.theme-luonnotar .settings-panel {
+    background: rgba(8, 13, 28, 0.94);
+    border: 1px solid rgba(160, 192, 250, 0.28);
+    box-shadow:
+        0 0 28px rgba(100, 140, 230, 0.14),
+        0 20px 60px rgba(0, 0, 0, 0.86);
+}
+
+body.theme-luonnotar .panel-title {
+    color: rgba(206, 222, 255, 0.82);
+    text-shadow: 0 0 14px rgba(150, 185, 245, 0.42);
+}
+
+body.theme-luonnotar .panel-label {
+    color: rgba(164, 190, 235, 0.56);
+}
+
+body.theme-luonnotar .theme-option {
+    background: rgba(255, 255, 255, 0.028);
+    border: 1px solid rgba(150, 185, 240, 0.15);
+    color: rgba(214, 228, 252, 0.84);
+}
+
+body.theme-luonnotar .theme-option:hover {
+    background: rgba(140, 175, 240, 0.1);
+    border-color: rgba(185, 210, 250, 0.48);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(140, 175, 240, 0.18);
+}
+
+body.theme-luonnotar .theme-option.is-active {
+    border-color: rgba(240, 223, 174, 0.52);
+    background: rgba(140, 175, 240, 0.14);
+    color: #fff;
+    box-shadow:
+        0 0 22px rgba(150, 185, 245, 0.25),
+        inset 0 0 18px rgba(140, 175, 240, 0.07);
+}
+
+body.theme-luonnotar .theme-check {
+    color: #f0dfae;
+    text-shadow: 0 0 10px rgba(240, 223, 174, 0.8);
+}
+
+/* ================================================================
+   动画
+   ================================================================ */
+@keyframes luonnotarStageIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes luonnotarAura {
+    0%, 100% { opacity: 0.72; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes luonnotarMist {
+    0%, 100% { opacity: 0.72; transform: translateX(-1.2%); }
+    50% { opacity: 1; transform: translateX(1.2%); }
+}
+
+@keyframes luonnotarPosterFloat {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-50%, calc(-50% - 12px)); }
+}
+
+@keyframes luonnotarHintPulse {
+    0%, 100% { opacity: 0.38; }
+    50% { opacity: 0.9; }
+}
+
+/* ================================================================
+   响应式
+   ================================================================ */
+@media (max-width: 1400px) {
+    body.theme-luonnotar .luonnotar-stage {
+        width: 52vw;
+    }
+
+    body.theme-luonnotar .clock-wrapper {
+        margin-right: 4vw;
+    }
+
+    body.theme-luonnotar .clock {
+        padding: 24px 26px;
+        gap: 8px;
+    }
+
+    body.theme-luonnotar .flip-unit {
+        width: 66px;
+        height: 98px;
+    }
+
+    body.theme-luonnotar .digit {
+        font-size: 76px;
+    }
+
+    body.theme-luonnotar .colon {
+        font-size: 54px;
+    }
+
+    body.theme-luonnotar .date-display {
+        font-size: 15px;
+        letter-spacing: 3px;
+    }
+}
+
+/* 窄屏：月灵在上，时钟在下 */
+@media (max-width: 980px) {
+    body.theme-luonnotar {
+        justify-content: center;
+        align-items: flex-end;
+    }
+
+    body.theme-luonnotar .luonnotar-stage {
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: auto;
+        width: 100vw;
+        height: 54vh;
+    }
+
+    /* 舞台中间结束，让底部月雾柔和收进星野，避免出现横向接缝 */
+    body.theme-luonnotar .luonnotar-stage::after {
+        bottom: 0;
+        height: 36%;
+        -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+    }
+
+    body.theme-luonnotar .luonnotar-canvas {
+        -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+    }
+
+    body.theme-luonnotar .luonnotar-poster {
+        width: min(42%, 300px);
+    }
+
+    body.theme-luonnotar .luonnotar-poster-hint {
+        bottom: 8%;
+    }
+
+    body.theme-luonnotar .clock-wrapper {
+        margin: 0 auto 7vh;
+        gap: 17px;
+    }
+
+    body.theme-luonnotar .clock-wrapper::before {
+        inset: -12% -8%;
+    }
+}
+
+@media (max-width: 720px) {
+    body.theme-luonnotar .luonnotar-stage {
+        height: 50vh;
+    }
+
+    body.theme-luonnotar .clock-wrapper {
+        margin-bottom: 6vh;
+    }
+
+    body.theme-luonnotar .clock {
+        padding: 20px 18px;
+        gap: 6px;
+        border-radius: 18px;
+    }
+
+    body.theme-luonnotar .flip-unit {
+        width: 52px;
+        height: 76px;
+    }
+
+    body.theme-luonnotar .digit {
+        font-size: 58px;
+    }
+
+    body.theme-luonnotar .colon {
+        font-size: 40px;
+    }
+
+    body.theme-luonnotar .date-display {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    body.theme-luonnotar .luonnotar-poster {
+        width: min(52%, 240px);
+    }
+}
+
+@media (max-width: 440px) {
+    body.theme-luonnotar .luonnotar-stage {
+        height: 46vh;
+    }
+
+    body.theme-luonnotar .clock-wrapper {
+        margin-bottom: 5.5vh;
+    }
+
+    body.theme-luonnotar .clock {
+        padding: 14px 10px;
+        gap: 4px;
+        border-radius: 14px;
+    }
+
+    body.theme-luonnotar .flip-unit {
+        width: 38px;
+        height: 56px;
+    }
+
+    body.theme-luonnotar .digit {
+        font-size: 42px;
+    }
+
+    body.theme-luonnotar .colon {
+        font-size: 28px;
+    }
+
+    body.theme-luonnotar .date-display {
+        font-size: 11px;
+        padding: 4px 12px;
+    }
+
+    body.theme-luonnotar .luonnotar-poster {
+        width: min(58%, 210px);
+    }
+}
+
+/* 横屏手机 / 矮窗口：回到左侧月灵 + 右侧时钟的横向构图 */
+@media (min-width: 640px) and (max-width: 980px) and (max-height: 600px) {
+    body.theme-luonnotar {
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    body.theme-luonnotar .luonnotar-stage {
+        left: 0;
+        right: auto;
+        top: 0;
+        bottom: 0;
+        width: 44vw;
+        height: 100vh;
+    }
+
+    body.theme-luonnotar .luonnotar-stage::before {
+        left: 8%;
+        width: 84%;
+    }
+
+    body.theme-luonnotar .luonnotar-stage::after {
+        left: 4%;
+        right: 4%;
+        bottom: 0;
+        height: 42%;
+        background: radial-gradient(ellipse at 46% 70%,
+            rgba(150, 182, 255, 0.16) 0%,
+            rgba(96, 126, 205, 0.05) 44%,
+            transparent 72%);
+        filter: blur(8px);
+        -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    }
+
+    body.theme-luonnotar .luonnotar-poster {
+        width: min(72%, 220px);
+    }
+
+    body.theme-luonnotar .luonnotar-canvas {
+        -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+    }
+
+    body.theme-luonnotar .luonnotar-poster-hint {
+        bottom: 5%;
+        font-size: 9px;
+        letter-spacing: 0.3em;
+    }
+
+    body.theme-luonnotar .clock-wrapper {
+        margin: 0 2.5vw 0 auto;
+        gap: 10px;
+    }
+
+    body.theme-luonnotar .clock {
+        padding: 16px 12px;
+        gap: 5px;
+        border-radius: 16px;
+    }
+
+    body.theme-luonnotar .flip-unit {
+        width: 42px;
+        height: 62px;
+    }
+
+    body.theme-luonnotar .digit {
+        font-size: 46px;
+    }
+
+    body.theme-luonnotar .colon {
+        font-size: 32px;
+        padding: 0 2px;
+    }
+
+    body.theme-luonnotar .date-display {
+        font-size: 10px;
+        letter-spacing: 2px;
+        padding: 4px 12px;
+    }
+}
+
+/* 全屏时保持主题自身的尺度，不被基础样式挤回小尺寸 */
+body.theme-luonnotar .clock-wrapper.is-fullscreen .clock {
+    padding: 34px 46px;
+    gap: 14px;
+    border-radius: 30px;
+}
+
+body.theme-luonnotar .clock-wrapper.is-fullscreen .flip-unit {
+    width: 100px;
+    height: 146px;
+}
+
+body.theme-luonnotar .clock-wrapper.is-fullscreen .digit {
+    font-size: 114px;
+}
+
+body.theme-luonnotar .clock-wrapper.is-fullscreen .colon {
+    font-size: 72px;
+    padding: 0 8px;
+}
+
+body.theme-luonnotar .clock-wrapper.is-fullscreen .date-display {
+    font-size: 20px;
+    padding: 9px 32px;
+}
+
+@media (min-width: 640px) and (max-width: 980px) and (max-height: 600px) {
+    body.theme-luonnotar .clock-wrapper.is-fullscreen .clock {
+        padding: 16px 12px;
+        gap: 5px;
+    }
+
+    body.theme-luonnotar .clock-wrapper.is-fullscreen .flip-unit {
+        width: 42px;
+        height: 62px;
+    }
+
+    body.theme-luonnotar .clock-wrapper.is-fullscreen .digit {
+        font-size: 46px;
+    }
+
+    body.theme-luonnotar .clock-wrapper.is-fullscreen .colon {
+        font-size: 32px;
+    }
+
+    body.theme-luonnotar .clock-wrapper.is-fullscreen .date-display {
+        font-size: 10px;
+        padding: 4px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.theme-luonnotar .luonnotar-stage,
+    body.theme-luonnotar .clock-wrapper {
+        animation: none;
+    }
+
+    body.theme-luonnotar .luonnotar-stage::before,
+    body.theme-luonnotar .luonnotar-stage::after,
+    body.theme-luonnotar .luonnotar-poster {
+        animation: none;
+    }
+}

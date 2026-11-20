@@ -22,6 +22,7 @@ const Background = (() => {
         delta: DeltaBG,
         night: NightBG,
         hill: MoonHillBG,
+        luonnotar: LuonnotarBG,
         model: ModelBG,
         modelnight: ModelNightBG,
         cat: CatBG,

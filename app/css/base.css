@@ -282,8 +282,26 @@ body {
     transform: translateY(14px) scale(0.94);
     transform-origin: bottom left;
     pointer-events: none;
+    max-height: calc(100vh - 148px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 170, 255, 0.35) transparent;
     transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2),
                 background .5s ease, border-color .5s ease, box-shadow .5s ease;
+}
+
+.settings-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.settings-panel::-webkit-scrollbar-thumb {
+    background: rgba(120, 170, 255, 0.28);
+    border-radius: 3px;
+}
+
+.settings-panel::-webkit-scrollbar-track {
+    background: transparent;
 }
 
 .settings-panel.open {
@@ -417,6 +435,16 @@ body {
         radial-gradient(circle at 70% 22%, rgba(210, 225, 250, 0.6) 0 4%, transparent 5%),
         linear-gradient(180deg, #0a1630 0%, #0d2148 100%);
     box-shadow: 0 0 12px rgba(130, 165, 225, 0.55);
+}
+
+.swatch-luonnotar {
+    background:
+        radial-gradient(circle at 68% 26%, rgba(255, 249, 225, 0.95) 0 7%, transparent 8%),
+        radial-gradient(circle at 50% 55%, rgba(170, 200, 255, 0.55) 0 20%, transparent 62%),
+        linear-gradient(145deg, #26345f 0%, #0b1227 55%, #04060f 100%);
+    box-shadow:
+        0 0 12px rgba(180, 205, 255, 0.55),
+        0 0 20px rgba(120, 150, 230, 0.3);
 }
 
 .theme-name {

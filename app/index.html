@@ -3,7 +3,18 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>翻牌时钟 · 几何 / 星辉 / 赛博朋克</title>
+    <meta name="theme-color" content="#04060f" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060f'/%3E%3Cpath d='M42 10a23 23 0 1 0 12 39A21 21 0 1 1 42 10Z' fill='%23f2e6bd'/%3E%3Ccircle cx='17' cy='16' r='2' fill='%23cfe0ff'/%3E%3C/svg%3E" />
+    <title>翻牌时钟 · 几何 / 星辉 / 赛博朋克 / 月灵</title>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.min.js",
+            "three/addons/": "./vendor/three/addons/"
+        }
+    }
+    </script>
 
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/theme-geo.css" />
@@ -17,6 +28,7 @@
     <link rel="stylesheet" href="css/theme-modelnight.css" />
     <link rel="stylesheet" href="css/theme-cat.css" />
     <link rel="stylesheet" href="css/theme-fox.css" />
+    <link rel="stylesheet" href="css/theme-luonnotar.css" />
 </head>
 <body>
 
@@ -25,6 +37,14 @@
 
     <!-- 动态背景 Canvas -->
     <canvas id="bg-canvas"></canvas>
+
+    <!-- 月灵三维舞台（默认隐藏，仅「月灵 · 努昂诺塔」主题显示） -->
+    <!-- 模型来源：../Kimi_努昂诺塔/public/models/luonnotar-faithful.glb -->
+    <div class="luonnotar-stage" id="luonnotarStage" aria-hidden="true">
+        <img class="luonnotar-poster" src="assets/luonnotar-preview.png" alt="" />
+        <span class="luonnotar-poster-hint">月光汇聚中…</span>
+        <div class="luonnotar-canvas" id="luonnotarCanvas"></div>
+    </div>
 
     <!-- 时钟 -->
     <div class="clock-wrapper" id="clockWrapper">
@@ -149,6 +169,12 @@
             <span class="theme-check">✓</span>
         </button>
 
+        <button class="theme-option" data-theme="luonnotar">
+            <span class="theme-swatch swatch-luonnotar"></span>
+            <span class="theme-name">月灵 · 努昂诺塔</span>
+            <span class="theme-check">✓</span>
+        </button>
+
         <button class="theme-option" data-theme="model">
             <span class="theme-swatch swatch-model"></span>
             <span class="theme-name">是好模型吗？</span>
@@ -189,12 +215,14 @@
     <script src="js/bg/delta.js"></script>
     <script src="js/bg/night.js"></script>
     <script src="js/bg/moonhill.js"></script>
+    <script src="js/bg/luonnotar.js"></script>
     <script src="js/bg/model.js"></script>
     <script src="js/bg/modelnight.js"></script>
     <script src="js/bg/cat.js"></script>
     <script src="js/bg/fox.js"></script>
     <script src="js/background.js"></script>
     <script src="js/clock.js"></script>
+    <script src="js/luonnotar.js"></script>
     <script src="js/settings.js"></script>
     <script src="js/fullscreen.js"></script>
     <script src="js/main.js"></script>
