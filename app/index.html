@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>翻牌时钟 · 几何 / 星辉 / 赛博朋克</title>
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/theme-geo.css" />
+    <link rel="stylesheet" href="css/theme-cyber.css" />
+    <link rel="stylesheet" href="css/theme-light.css" />
+    <link rel="stylesheet" href="css/theme-rain.css" />
+    <link rel="stylesheet" href="css/theme-delta.css" />
+    <link rel="stylesheet" href="css/theme-night.css" />
+    <link rel="stylesheet" href="css/theme-moonhill.css" />
+    <link rel="stylesheet" href="css/theme-model.css" />
+    <link rel="stylesheet" href="css/theme-modelnight.css" />
+    <link rel="stylesheet" href="css/theme-cat.css" />
+    <link rel="stylesheet" href="css/theme-fox.css" />
+</head>
+<body>
+
+    <!-- 加载闪屏 -->
+    <div class="loading-shimmer" id="loadingShimmer">✦ 时钟 ✦</div>
+
+    <!-- 动态背景 Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- 时钟 -->
+    <div class="clock-wrapper" id="clockWrapper">
+        <div class="date-display" id="dateDisplay">—</div>
+
+        <div class="clock" id="clockContainer">
+            <!-- 时 十位 -->
+            <div class="flip-unit" data-index="0">
+                <div class="flip-card" id="card0">
+                    <div class="flip-face flip-front"><span class="digit" id="digit0-front">0</span></div>
+                    <div class="flip-face flip-back"><span class="digit" id="digit0-back">0</span></div>
+                </div>
+            </div>
+            <!-- 时 个位 -->
+            <div class="flip-unit" data-index="1">
+                <div class="flip-card" id="card1">
+                    <div class="flip-face flip-front"><span class="digit" id="digit1-front">0</span></div>
+                    <div class="flip-face flip-back"><span class="digit" id="digit1-back">0</span></div>
+                </div>
+            </div>
+
+            <span class="colon">:</span>
+
+            <!-- 分 十位 -->
+            <div class="flip-unit" data-index="2">
+                <div class="flip-card" id="card2">
+                    <div class="flip-face flip-front"><span class="digit" id="digit2-front">0</span></div>
+                    <div class="flip-face flip-back"><span class="digit" id="digit2-back">0</span></div>
+                </div>
+            </div>
+            <!-- 分 个位 -->
+            <div class="flip-unit" data-index="3">
+                <div class="flip-card" id="card3">
+                    <div class="flip-face flip-front"><span class="digit" id="digit3-front">0</span></div>
+                    <div class="flip-face flip-back"><span class="digit" id="digit3-back">0</span></div>
+                </div>
+            </div>
+
+            <span class="colon">:</span>
+
+            <!-- 秒 十位 -->
+            <div class="flip-unit" data-index="4">
+                <div class="flip-card" id="card4">
+                    <div class="flip-face flip-front"><span class="digit" id="digit4-front">0</span></div>
+                    <div class="flip-face flip-back"><span class="digit" id="digit4-back">0</span></div>
+                </div>
+            </div>
+            <!-- 秒 个位 -->
+            <div class="flip-unit" data-index="5">
+                <div class="flip-card" id="card5">
+                    <div class="flip-face flip-front"><span class="digit" id="digit5-front">0</span></div>
+                    <div class="flip-face flip-back"><span class="digit" id="digit5-back">0</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主题人物立绘（默认隐藏，仅「是好模型吗？」主题显示） -->
+    <img class="theme-char" src="assets/maid.png" alt="" />
+
+    <!-- 猫猫立绘（默认隐藏，仅「喵喵」主题显示） -->
+    <img class="theme-cat-img" src="assets/cat.png" alt="" />
+
+    <!-- 狐狸立绘（默认隐藏，仅「MC：睡觉的赤狐」主题显示） -->
+    <img class="theme-fox-img" src="assets/fox.png" alt="" />
+
+    <!-- 设置按钮 -->
+    <button class="settings-btn" id="settingsBtn" aria-label="设置">
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    </button>
+
+    <!-- 设置面板 -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="panel-title">设 置</div>
+        <div class="panel-label">风格主题</div>
+
+        <button class="theme-option is-active" data-theme="geo">
+            <span class="theme-swatch swatch-geo"></span>
+            <span class="theme-name">几何</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="star">
+            <span class="theme-swatch swatch-star"></span>
+            <span class="theme-name">星辉</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="cyber">
+            <span class="theme-swatch swatch-cyber"></span>
+            <span class="theme-name">赛博朋克</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="light">
+            <span class="theme-swatch swatch-light"></span>
+            <span class="theme-name">晴空</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="rain">
+            <span class="theme-swatch swatch-rain"></span>
+            <span class="theme-name">夜雨</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="delta">
+            <span class="theme-swatch swatch-delta"></span>
+            <span class="theme-name">三角洲</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="night">
+            <span class="theme-swatch swatch-night"></span>
+            <span class="theme-name">星夜</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="hill">
+            <span class="theme-swatch swatch-hill"></span>
+            <span class="theme-name">月夜山景</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="model">
+            <span class="theme-swatch swatch-model"></span>
+            <span class="theme-name">是好模型吗？</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="modelnight">
+            <span class="theme-swatch swatch-modelnight"></span>
+            <span class="theme-name">是好模型吗？· 夜</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="cat">
+            <span class="theme-swatch swatch-cat"></span>
+            <span class="theme-name">喵喵</span>
+            <span class="theme-check">✓</span>
+        </button>
+
+        <button class="theme-option" data-theme="fox">
+            <span class="theme-swatch swatch-fox"></span>
+            <span class="theme-name">MC：睡觉的赤狐</span>
+            <span class="theme-check">✓</span>
+        </button>
+    </div>
+
+    <!-- 全屏按钮 -->
+    <button class="fullscreen-btn" id="fullscreenBtn" aria-label="全屏模式">
+        <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+    </button>
+
+    <!-- 脚本：按依赖顺序加载 -->
+    <script src="js/store.js"></script>
+    <script src="js/bg/geometry.js"></script>
+    <script src="js/bg/star.js"></script>
+    <script src="js/bg/cyber.js"></script>
+    <script src="js/bg/light.js"></script>
+    <script src="js/bg/rain.js"></script>
+    <script src="js/bg/delta.js"></script>
+    <script src="js/bg/night.js"></script>
+    <script src="js/bg/moonhill.js"></script>
+    <script src="js/bg/model.js"></script>
+    <script src="js/bg/modelnight.js"></script>
+    <script src="js/bg/cat.js"></script>
+    <script src="js/bg/fox.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/clock.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/fullscreen.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

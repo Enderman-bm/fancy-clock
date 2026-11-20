@@ -1,0 +1,232 @@
+/* ================================================================
+   theme-fox.css —— 「MC：睡觉的赤狐」主题
+   深蓝夜空背景，时钟居左，狐狸卧在屏幕底部（向上 5%）
+   ================================================================ */
+
+body.theme-fox {
+    background: #0b1a3a;
+    justify-content: flex-start;
+}
+
+/* ---- 加载闪屏 ---- */
+body.theme-fox .loading-shimmer {
+    background: #0b1a3a;
+    color: rgba(170, 195, 240, 0.30);
+    text-shadow: 0 0 22px rgba(140, 170, 230, 0.45);
+}
+
+/* ---- 狐狸立绘：卧在屏幕底部，向上抬 5% ---- */
+.theme-fox-img {
+    display: none;
+}
+
+body.theme-fox .theme-fox-img {
+    display: block;
+    position: fixed;
+    right: 2vw;
+    bottom: 5vh;
+    height: 46vh;
+    width: auto;
+    z-index: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.55));
+}
+
+/* ---- 时钟容器：整体靠左 ---- */
+body.theme-fox .clock-wrapper {
+    margin-left: 5vw;
+    margin-right: auto;
+}
+
+/* ---- 日期 ---- */
+body.theme-fox .date-display {
+    color: rgba(205, 220, 250, 0.92);
+    letter-spacing: 5px;
+    font-weight: 400;
+    background: rgba(12, 24, 52, 0.78);
+    border: 1px solid rgba(130, 165, 225, 0.30);
+    border-radius: 8px;
+    text-shadow: 0 0 10px rgba(170, 195, 240, 0.40);
+    box-shadow:
+        0 0 20px rgba(130, 165, 225, 0.10),
+        inset 0 0 20px rgba(130, 165, 225, 0.05);
+}
+
+body.theme-fox .date-display::before {
+    content: '🦊 ';
+    color: rgba(220, 230, 250, 0.95);
+}
+
+/* ---- 时钟主体 ---- */
+body.theme-fox .clock {
+    background: rgba(12, 24, 52, 0.74);
+    border: 1px solid rgba(130, 165, 225, 0.28);
+    border-radius: 20px;
+    box-shadow:
+        0 0 26px rgba(130, 165, 225, 0.10),
+        0 24px 80px rgba(0, 0, 0, 0.90),
+        inset 0 0 60px rgba(130, 165, 225, 0.05);
+}
+
+/* ---- 翻牌卡片 ---- */
+body.theme-fox .flip-card {
+    border-radius: 12px;
+    box-shadow:
+        0 0 14px rgba(130, 165, 225, 0.10),
+        0 8px 30px rgba(0, 0, 0, 0.88);
+}
+
+body.theme-fox .flip-face {
+    border-radius: 12px;
+    background: linear-gradient(160deg, #1a2c55 0%, #122244 55%, #0c1a38 100%);
+    border: 1px solid rgba(130, 165, 225, 0.32);
+    box-shadow:
+        inset 0 1px 0 rgba(215, 228, 255, 0.09),
+        inset 0 0 28px rgba(130, 165, 225, 0.07),
+        inset 0 -16px 32px rgba(100, 140, 205, 0.06);
+}
+
+body.theme-fox .flip-back {
+    background: linear-gradient(160deg, #152545, #0e1d3c);
+    border-color: rgba(160, 190, 240, 0.38);
+}
+
+/* ---- 数字：月白蓝 ---- */
+body.theme-fox .digit {
+    color: #e2ecff;
+    animation: digitBreathFox 7s ease-in-out infinite;
+}
+
+@keyframes digitBreathFox {
+    0%, 100% {
+        text-shadow:
+            0 0 12px rgba(180, 205, 250, 0.50),
+            0 0 32px rgba(130, 170, 230, 0.24);
+    }
+    50% {
+        text-shadow:
+            0 0 18px rgba(205, 225, 255, 0.70),
+            0 0 46px rgba(150, 185, 240, 0.38);
+    }
+}
+
+body.theme-fox .flip-card.flipping .digit {
+    filter: brightness(1.25);
+}
+
+/* ---- 卡片中线 ---- */
+body.theme-fox .flip-unit::after {
+    height: 1.5px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(130, 165, 225, 0.45),
+        rgba(220, 232, 255, 0.85),
+        rgba(130, 165, 225, 0.45),
+        transparent);
+    box-shadow:
+        0 0 12px rgba(130, 165, 225, 0.35),
+        0 0 24px rgba(100, 140, 205, 0.18);
+    opacity: 0.75;
+}
+
+body.theme-fox .flip-unit::before {
+    background: radial-gradient(ellipse at center, rgba(130, 165, 225, 0.13) 0%, transparent 70%);
+}
+
+/* ---- 冒号 ---- */
+body.theme-fox .colon {
+    color: rgba(190, 210, 248, 0.68);
+    animation: colonPulseFox 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes colonPulseFox {
+    0% {
+        opacity: 0.35;
+        text-shadow: 0 0 8px rgba(130, 165, 225, 0.25);
+    }
+    100% {
+        opacity: 0.95;
+        text-shadow:
+            0 0 14px rgba(215, 230, 255, 0.70),
+            0 0 32px rgba(150, 185, 240, 0.38);
+    }
+}
+
+/* ---- 悬浮按钮 ---- */
+body.theme-fox .fullscreen-btn,
+body.theme-fox .settings-btn {
+    background: rgba(12, 24, 52, 0.85);
+    border: 1px solid rgba(130, 165, 225, 0.30);
+    color: rgba(200, 218, 250, 0.82);
+    box-shadow:
+        0 0 16px rgba(130, 165, 225, 0.10),
+        0 4px 24px rgba(0, 0, 0, 0.80);
+}
+
+body.theme-fox .fullscreen-btn:hover,
+body.theme-fox .settings-btn:hover {
+    background: rgba(22, 38, 74, 0.92);
+    border-color: rgba(180, 205, 250, 0.55);
+    color: #fff;
+    box-shadow:
+        0 0 22px rgba(175, 200, 248, 0.32),
+        0 0 46px rgba(130, 165, 225, 0.18);
+}
+
+/* ---- 设置面板 ---- */
+body.theme-fox .settings-panel {
+    background: rgba(11, 22, 48, 0.94);
+    border: 1px solid rgba(130, 165, 225, 0.34);
+    box-shadow:
+        0 0 24px rgba(130, 165, 225, 0.14),
+        0 20px 55px rgba(0, 0, 0, 0.88);
+}
+
+body.theme-fox .panel-title {
+    color: rgba(205, 220, 250, 0.84);
+    text-shadow: 0 0 12px rgba(150, 185, 240, 0.45);
+}
+
+body.theme-fox .panel-label {
+    color: rgba(160, 188, 235, 0.55);
+}
+
+body.theme-fox .theme-option {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(130, 165, 225, 0.18);
+    color: rgba(220, 230, 250, 0.86);
+}
+
+body.theme-fox .theme-option:hover {
+    background: rgba(140, 175, 235, 0.12);
+    border-color: rgba(180, 205, 250, 0.48);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(140, 175, 235, 0.20);
+}
+
+body.theme-fox .theme-option.is-active {
+    border-color: rgba(180, 205, 250, 0.60);
+    background: rgba(140, 175, 235, 0.16);
+    color: #fff;
+    box-shadow:
+        0 0 20px rgba(170, 198, 248, 0.28),
+        inset 0 0 14px rgba(140, 175, 235, 0.08);
+}
+
+body.theme-fox .theme-check {
+    color: #b9d0f5;
+    text-shadow: 0 0 10px rgba(200, 220, 252, 0.75);
+}
+
+/* ---- 移动端：时钟回中，狐狸缩小 ---- */
+@media (max-width: 720px) {
+    body.theme-fox .clock-wrapper {
+        margin-left: auto;
+        margin-top: 12vh;
+    }
+
+    body.theme-fox .theme-fox-img {
+        height: 30vh;
+        bottom: 4vh;
+    }
+}
