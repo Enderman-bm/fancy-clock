@@ -1,0 +1,316 @@
+/* ================================================================
+   theme-blackhole.css —— 「宇宙黑洞」主题
+   底部超大质量黑洞的暖金辉光 + 悬浮其上的深空观测时钟
+   ================================================================ */
+
+body.theme-blackhole {
+    --bh-amber: 255, 168, 96;
+    --bh-gold: 255, 226, 190;
+    background: #020207;
+}
+
+/* 深空暗角，让视线向黑洞与时钟聚拢 */
+body.theme-blackhole::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 56%,
+        rgba(0, 0, 0, 0) 34%,
+        rgba(2, 2, 8, 0.42) 74%,
+        rgba(0, 0, 2, 0.72) 100%);
+}
+
+/* 时钟整体略低于屏幕中心，黑洞在它下方 */
+body.theme-blackhole .clock-wrapper {
+    transform: translateY(0.5vh);
+}
+
+/* 时钟背后的引力余晖 */
+body.theme-blackhole .clock-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -90px -140px -60px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 62%,
+        rgba(var(--bh-amber), 0.075) 0%,
+        rgba(255, 110, 50, 0.03) 36%,
+        transparent 68%);
+    filter: blur(18px);
+}
+
+/* ---- 加载闪屏 ---- */
+body.theme-blackhole .loading-shimmer {
+    background: #020207;
+    color: rgba(255, 214, 166, 0.30);
+    letter-spacing: 10px;
+    text-shadow:
+        0 0 22px rgba(var(--bh-amber), 0.55),
+        0 0 60px rgba(160, 90, 220, 0.30);
+}
+
+/* ---- 日期：深空观测栏 ---- */
+body.theme-blackhole .date-display {
+    color: rgba(255, 232, 205, 0.92);
+    letter-spacing: 5px;
+    font-weight: 400;
+    background: linear-gradient(180deg,
+        rgba(22, 15, 15, 0.82),
+        rgba(8, 6, 11, 0.74));
+    border: 1px solid rgba(var(--bh-amber), 0.26);
+    border-radius: 9px;
+    text-shadow:
+        0 0 10px rgba(var(--bh-gold), 0.38),
+        0 0 28px rgba(var(--bh-amber), 0.20);
+    box-shadow:
+        0 0 24px rgba(var(--bh-amber), 0.08),
+        inset 0 0 24px rgba(var(--bh-amber), 0.05);
+}
+
+body.theme-blackhole .date-display::before {
+    content: '✦ ';
+    color: rgba(255, 202, 138, 0.95);
+    text-shadow: 0 0 14px rgba(var(--bh-amber), 0.75);
+}
+
+/* ---- 时钟主体：深空仪器玻璃 ---- */
+body.theme-blackhole .clock {
+    position: relative;
+    background:
+        linear-gradient(180deg,
+            rgba(24, 17, 18, 0.70),
+            rgba(7, 5, 10, 0.80)),
+        radial-gradient(ellipse at 50% 105%,
+            rgba(var(--bh-amber), 0.10),
+            transparent 62%);
+    border: 1px solid rgba(var(--bh-amber), 0.22);
+    border-radius: 24px;
+    box-shadow:
+        0 0 34px rgba(var(--bh-amber), 0.10),
+        0 0 80px rgba(170, 90, 220, 0.05),
+        0 28px 100px rgba(0, 0, 0, 0.95),
+        inset 0 0 76px rgba(var(--bh-amber), 0.035);
+}
+
+/* 底边的一线事件视界 */
+body.theme-blackhole .clock::after {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -1px;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(var(--bh-amber), 0.55),
+        rgba(var(--bh-gold), 0.70),
+        rgba(var(--bh-amber), 0.55),
+        transparent);
+    opacity: 0.55;
+}
+
+/* ---- 翻牌卡片 ---- */
+body.theme-blackhole .flip-card {
+    border-radius: 12px;
+    box-shadow:
+        0 0 18px rgba(var(--bh-amber), 0.08),
+        0 6px 34px rgba(0, 0, 0, 0.90);
+}
+
+body.theme-blackhole .flip-face {
+    border-radius: 12px;
+    background: linear-gradient(160deg, #171114 0%, #0e0a0f 55%, #07050a 100%);
+    border: 1px solid rgba(var(--bh-amber), 0.22);
+    box-shadow:
+        inset 0 1px 0 rgba(var(--bh-gold), 0.07),
+        inset 0 0 32px rgba(var(--bh-amber), 0.04),
+        inset 0 -18px 36px rgba(120, 70, 180, 0.04);
+}
+
+/* 来自下方吸积盘的反射微光 */
+body.theme-blackhole .flip-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(0deg,
+        rgba(var(--bh-amber), 0.055) 0%,
+        transparent 42%);
+}
+
+body.theme-blackhole .flip-back {
+    background: linear-gradient(160deg, #120d11, #07050a);
+    border-color: rgba(var(--bh-amber), 0.30);
+}
+
+/* ---- 数字：光子环金白色 ---- */
+body.theme-blackhole .digit {
+    color: #ffe3bd;
+    text-shadow:
+        0 0 12px rgba(var(--bh-gold), 0.55),
+        0 0 34px rgba(var(--bh-amber), 0.28),
+        0 0 72px rgba(255, 100, 40, 0.14);
+}
+
+body.theme-blackhole .flip-card.flipping .digit {
+    filter: brightness(1.32) saturate(1.08);
+}
+
+/* ---- 卡片中线：吸积盘切面 ---- */
+body.theme-blackhole .flip-unit::after {
+    height: 1.5px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(var(--bh-amber), 0.42),
+        rgba(var(--bh-gold), 0.85),
+        rgba(var(--bh-amber), 0.42),
+        transparent);
+    box-shadow:
+        0 0 14px rgba(var(--bh-amber), 0.35),
+        0 0 30px rgba(255, 100, 40, 0.16);
+    opacity: 0.72;
+}
+
+body.theme-blackhole .flip-unit::before {
+    background: radial-gradient(ellipse at center,
+        rgba(var(--bh-amber), 0.12) 0%,
+        transparent 70%);
+}
+
+/* ---- 冒号 ---- */
+body.theme-blackhole .colon {
+    color: rgba(255, 212, 164, 0.68);
+    text-shadow:
+        0 0 10px rgba(var(--bh-amber), 0.35),
+        0 0 28px rgba(var(--bh-amber), 0.16);
+    animation: colonPulseBlackhole 1.7s ease-in-out infinite alternate;
+}
+
+@keyframes colonPulseBlackhole {
+    0% {
+        opacity: 0.32;
+    }
+    100% {
+        opacity: 0.92;
+    }
+}
+
+/* ---- 悬浮按钮 ---- */
+body.theme-blackhole .fullscreen-btn,
+body.theme-blackhole .settings-btn {
+    background: rgba(10, 7, 12, 0.82);
+    border: 1px solid rgba(var(--bh-amber), 0.24);
+    color: rgba(255, 215, 175, 0.80);
+    box-shadow:
+        0 0 18px rgba(var(--bh-amber), 0.10),
+        0 4px 26px rgba(0, 0, 0, 0.75);
+}
+
+body.theme-blackhole .fullscreen-btn:hover,
+body.theme-blackhole .settings-btn:hover {
+    background: rgba(34, 22, 24, 0.92);
+    border-color: rgba(var(--bh-amber), 0.58);
+    color: #fff7ec;
+    box-shadow:
+        0 0 24px rgba(var(--bh-amber), 0.32),
+        0 0 54px rgba(255, 100, 40, 0.16);
+}
+
+/* ---- 设置面板 ---- */
+body.theme-blackhole .settings-panel {
+    background: rgba(10, 8, 13, 0.92);
+    border: 1px solid rgba(var(--bh-amber), 0.28);
+    box-shadow:
+        0 0 28px rgba(var(--bh-amber), 0.14),
+        0 0 60px rgba(160, 90, 220, 0.08),
+        0 20px 60px rgba(0, 0, 0, 0.88);
+}
+
+body.theme-blackhole .panel-title {
+    color: rgba(255, 214, 170, 0.80);
+    text-shadow: 0 0 14px rgba(var(--bh-amber), 0.45);
+}
+
+body.theme-blackhole .panel-label {
+    color: rgba(220, 182, 160, 0.55);
+}
+
+body.theme-blackhole .theme-option {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(var(--bh-amber), 0.15);
+    color: rgba(250, 230, 210, 0.82);
+}
+
+body.theme-blackhole .theme-option:hover {
+    background: rgba(var(--bh-amber), 0.10);
+    border-color: rgba(var(--bh-amber), 0.48);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(var(--bh-amber), 0.18);
+}
+
+body.theme-blackhole .theme-option.is-active {
+    border-color: rgba(var(--bh-amber), 0.62);
+    background: rgba(var(--bh-amber), 0.14);
+    color: #fff;
+    box-shadow:
+        0 0 22px rgba(var(--bh-amber), 0.28),
+        inset 0 0 18px rgba(var(--bh-amber), 0.07);
+}
+
+body.theme-blackhole .theme-check {
+    color: #ffd29a;
+    text-shadow: 0 0 10px rgba(var(--bh-amber), 0.85);
+}
+
+/* ---- 全屏状态 ---- */
+body.theme-blackhole .clock-wrapper.is-fullscreen .clock {
+    border-radius: 28px;
+    box-shadow:
+        0 0 50px rgba(var(--bh-amber), 0.16),
+        0 0 110px rgba(170, 90, 220, 0.07),
+        0 34px 120px rgba(0, 0, 0, 0.96),
+        inset 0 0 90px rgba(var(--bh-amber), 0.04);
+}
+
+body.theme-blackhole .clock-wrapper.is-fullscreen {
+    transform: translateY(-2vh);
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 720px) {
+    body.theme-blackhole .clock-wrapper {
+        transform: translateY(0);
+    }
+    body.theme-blackhole .clock-wrapper::before {
+        inset: -60px -30px -40px;
+    }
+    body.theme-blackhole .date-display {
+        letter-spacing: 2px;
+    }
+    body.theme-blackhole .clock {
+        border-radius: 18px;
+    }
+}
+
+@media (max-height: 820px) {
+    body.theme-blackhole .clock-wrapper {
+        transform: translateY(-1vh);
+    }
+}
+
+@media (max-height: 620px) {
+    body.theme-blackhole .clock-wrapper {
+        transform: translateY(-3vh);
+    }
+}
+
+/* 尊重系统减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+    body.theme-blackhole .colon {
+        animation: none;
+    }
+}

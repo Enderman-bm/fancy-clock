@@ -27,6 +27,7 @@ const Background = (() => {
         modelnight: ModelNightBG,
         cat: CatBG,
         fox: FoxBG,
+        blackhole: BlackHoleBG,
     };
 
     function resize() {
@@ -43,11 +44,16 @@ const Background = (() => {
 
         // 离开星辉时停止流星生成
         if (mode === 'star') StarBG.onLeave();
+        // 离开黑洞时标记非激活，resize 不再重建离屏层
+        if (mode === 'blackhole') BlackHoleBG.onLeave();
 
         mode = m;
 
         // 切入星辉时补几颗流星，保证画面不空
         if (mode === 'star') StarBG.onEnter();
+
+        // 切入黑洞时预构建离屏层，避免首帧卡顿
+        if (mode === 'blackhole') BlackHoleBG.onEnter();
     }
 
     function getMode() {

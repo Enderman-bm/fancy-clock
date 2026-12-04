@@ -437,6 +437,21 @@ body {
     box-shadow: 0 0 12px rgba(130, 165, 225, 0.55);
 }
 
+.swatch-blackhole {
+    background:
+        radial-gradient(circle at 50% 50%, #000 0 32%, transparent 34%),
+        radial-gradient(ellipse at 50% 50%,
+            transparent 0 22%,
+            rgba(255, 236, 210, 0.95) 34%,
+            rgba(255, 154, 76, 0.90) 48%,
+            rgba(255, 90, 44, 0.35) 64%,
+            transparent 78%),
+        linear-gradient(180deg, #140b1c 0%, #08040d 55%, #020106 100%);
+    box-shadow:
+        0 0 12px rgba(255, 150, 70, 0.65),
+        0 0 22px rgba(255, 100, 40, 0.35);
+}
+
 .swatch-luonnotar {
     background:
         radial-gradient(circle at 68% 26%, rgba(255, 249, 225, 0.95) 0 7%, transparent 8%),

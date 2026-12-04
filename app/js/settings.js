@@ -11,7 +11,7 @@
 
     const THEME_KEY = 'flipclock-theme';
     const THEME_COOKIE_DAYS = 365;
-    const THEMES = ['geo', 'star', 'cyber', 'light', 'rain', 'delta', 'night', 'hill', 'luonnotar', 'model', 'modelnight', 'cat', 'fox'];
+    const THEMES = ['geo', 'star', 'cyber', 'light', 'rain', 'delta', 'night', 'hill', 'luonnotar', 'model', 'modelnight', 'cat', 'fox', 'blackhole'];
     const DEFAULT_THEME = 'geo';
 
     function applyTheme(theme) {
@@ -27,6 +27,7 @@
         document.body.classList.toggle('theme-modelnight', theme === 'modelnight');
         document.body.classList.toggle('theme-cat', theme === 'cat');
         document.body.classList.toggle('theme-fox', theme === 'fox');
+        document.body.classList.toggle('theme-blackhole', theme === 'blackhole');
         options.forEach(o => o.classList.toggle('is-active', o.dataset.theme === theme));
 
         Background.setMode(theme);
