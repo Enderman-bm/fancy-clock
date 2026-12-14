@@ -47,6 +47,12 @@
     function setPanel(open) {
         panel.classList.toggle('open', open);
         btn.classList.toggle('active', open);
+        if (open) {
+            // 打开设置面板 = 用户可能要切主题，趁机预热两个重量级场景
+            try { LuonnotarBG.prebuild(window.innerWidth, window.innerHeight); } catch (e) { /* 预热失败不影响运行 */ }
+            try { BlackHoleBG.preload(); } catch (e) { /* 预热失败不影响运行 */ }
+            try { LuonnotarStage.prewarm(); } catch (e) { /* 预热失败不影响运行 */ }
+        }
     }
 
     btn.addEventListener('click', (e) => {

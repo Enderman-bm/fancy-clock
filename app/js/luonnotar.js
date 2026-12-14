@@ -7,6 +7,8 @@
 
 const LuonnotarStage = (() => {
     const scriptSrc = (document.currentScript && document.currentScript.src) || window.location.href;
+    const viewerUrl = new URL('luonnotar/viewer.js', scriptSrc).href;
+    const modelUrl = new URL('../assets/luonnotar.glb', scriptSrc).href;
     let viewer = null;
     let loading = null;
     let wanted = false;
@@ -24,10 +26,14 @@ const LuonnotarStage = (() => {
     }
 
     function ensureViewer() {
-        if (viewer) return Promise.resolve(viewer);
+        // 根因修复：缓存命中路径必须同步激活状态。
+        // 否则切走再切回时渲染循环永不重启，被清空的 WebGL 画布再也画不回来。
+        if (viewer) {
+            viewer.setActive(wanted);
+            return Promise.resolve(viewer);
+        }
         if (loading) return loading;
 
-        const viewerUrl = new URL('luonnotar/viewer.js', scriptSrc).href;
         loading = import(viewerUrl)
             .then((module) => module.createViewer({
                 stage: getStage(),
@@ -63,6 +69,14 @@ const LuonnotarStage = (() => {
         setActive(document.body.classList.contains('theme-luonnotar'));
     }
 
+    function prewarm() {
+        if (viewer || loading) return;
+        // 只预热模块解析与模型下载（进浏览器缓存），不创建 WebGL 上下文，
+        // 保持「非月灵主题零 WebGL 开销」的设计约束。
+        import(viewerUrl).catch(() => {});
+        fetch(modelUrl).catch(() => {});
+    }
+
     function boot() {
         new MutationObserver(sync).observe(document.body, {
             attributes: true,
@@ -74,5 +88,9 @@ const LuonnotarStage = (() => {
     if (document.body) boot();
     else window.addEventListener('DOMContentLoaded', boot, { once: true });
 
-    return { setActive, sync };
+    return {
+        setActive, sync, prewarm,
+        // 诊断入口：返回三维查看器内部状态（预热/渲染排障用）
+        debugState: () => (viewer ? viewer.getState() : { viewer: null, wanted }),
+    };
 })();

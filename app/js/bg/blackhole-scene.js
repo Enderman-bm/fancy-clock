@@ -469,6 +469,21 @@ export class BlackHoleScene {
         this.fpsStart = time;
     }
 
+    precompile() {
+        // 空闲预热：逐个挂载三套材质触发着色器编译，
+        // 避免首次渲染时 3 个复杂程序同步编译造成长任务卡顿。
+        if (this.failed || !this.renderer) return;
+        try {
+            for (const material of [this.raymarchMaterial, this.blurMaterial, this.compositeMaterial]) {
+                this.quad.material = material;
+                this.renderer.compile(this.scene, this.camera);
+            }
+            this.quad.material = this.raymarchMaterial;
+        } catch (error) {
+            this.fail(error);
+        }
+    }
+
     render(timeMs) {
         if (!this.active || this.failed || document.hidden) return;
         if (this.reduceMotion.matches && this.ready) return;

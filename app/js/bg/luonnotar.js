@@ -481,9 +481,17 @@ const LuonnotarBG = (() => {
     function build(w, h) {
         // 只记录尺寸并标记重建，真正的星野在主题激活后的首帧才生成，
         // 避免在其它主题下为隐藏的月灵背景做无谓计算。
+        // 例外：空闲时可能已用 prebuild() 预生成同尺寸静态层，保留之。
+        if (staticLayer && w === W && h === H) return;
         W = w;
         H = h;
         staticLayer = null;
+    }
+
+    function prebuild(w, h) {
+        if (!w || !h) return;
+        if (staticLayer && w === W && h === H) return;
+        buildScene(w, h);
     }
 
     function buildScene(w, h) {
@@ -672,5 +680,5 @@ const LuonnotarBG = (() => {
         drawShootingStars(ctx);
     }
 
-    return { build, draw };
+    return { build, draw, prebuild };
 })();

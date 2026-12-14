@@ -255,5 +255,12 @@ export function createViewer({ stage, mount }) {
             }
         },
         resize,
+        getState: () => ({
+            active,
+            modelReady,
+            elapsed: Number(elapsed.toFixed(2)),
+            canvas: [renderer.domElement.width, renderer.domElement.height],
+            contextLost: renderer.getContext().isContextLost(),
+        }),
     };
 }

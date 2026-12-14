@@ -78,6 +78,16 @@ const BlackHoleBG = (() => {
         scene?.setActive(false);
     }
 
+    function preload() {
+        if (failed || scene || loading) return;
+        ensureStage();
+        // 空闲时构建渲染器并预编译三个着色器程序，
+        // 把约 1.4s 的构建/编译成本移出主题切换的点击路径。
+        Promise.resolve(loadScene()).then(() => {
+            scene?.precompile?.();
+        }).catch(() => {});
+    }
+
     function draw(ctx, w, h, time) {
         if (w !== width || h !== height) build(w, h);
         if (active && scene && !failed) scene.render(time);
@@ -91,5 +101,5 @@ const BlackHoleBG = (() => {
         };
     }
 
-    return { build, draw, onEnter, onLeave, getDebugInfo };
+    return { build, draw, onEnter, onLeave, preload, getDebugInfo };
 })();

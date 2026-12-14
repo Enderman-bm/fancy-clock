@@ -71,5 +71,32 @@ const Background = (() => {
     resize();
     requestAnimationFrame(animate);
 
+    // ---------- 空闲预热 ----------
+    // 实测（profiling/profile-themes.cjs）：切入月灵约 1.3s、切入黑洞约
+    // 1.4s 的主线程长任务，全部发生在首次点击路径上。空闲时段提前构建，
+    // 切换即可瞬时完成；预热完成前点击则走原有懒加载路径，无回归。
+    const prewarmTasks = [
+        () => LuonnotarBG.prebuild(W, H),
+        () => BlackHoleBG.preload(),
+        () => LuonnotarStage.prewarm(),
+    ];
+    let prewarmScheduled = false;
+    function schedulePrewarm() {
+        if (prewarmScheduled) return;
+        prewarmScheduled = true;
+        prewarmTasks.forEach((fn, i) => {
+            const timeout = 3000 + i * 2000;
+            if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(() => { try { fn(); } catch (e) { /* 预热失败不影响运行 */ } }, { timeout });
+            } else {
+                window.setTimeout(() => { try { fn(); } catch (e) { /* 预热失败不影响运行 */ } }, Math.min(timeout, 2000));
+            }
+        });
+    }
+    if (document.readyState === 'complete') schedulePrewarm();
+    else window.addEventListener('load', schedulePrewarm, { once: true });
+    // 兜底：个别环境 load 事件不可靠，3s 后若仍未调度则强制执行
+    window.setTimeout(schedulePrewarm, 3000);
+
     return { setMode, getMode };
 })();
